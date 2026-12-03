@@ -77,7 +77,11 @@ enum ModemHardwareFamily: Equatable {
         let product = normalizedUSBName(productName)
         // Product wins deliberately: Baiwang devices can carry a Quectel VID,
         // PID or vendor string after their USB identity has been customized.
-        if product == "BAIWANG" { return .baiwangInjectedVoice }
+        let isBaiwangQDC507 = vendor == "BAIWANG" &&
+            (product == "EG25G_QDC507" || product == "EG25G-QDC507")
+        if product == "BAIWANG" || isBaiwangQDC507 {
+            return .baiwangInjectedVoice
+        }
         if vendor == "QUECTEL" { return .quectelNativeVoice }
         return .unknown
     }
