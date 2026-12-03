@@ -6,6 +6,8 @@
 
 <h1 align="center">CellDock</h1>
 
+[Fork release notes · Baiwang QDC507 voice detection](CHANGELOG.md)
+
 Local automation: the optional [local call API](docs/LOCAL_CALL_API.md) lets
 programs on this Mac query status, dial, answer, and hang up using CellDock's
 existing call and audio pipeline. It is disabled by default and requires a token.
